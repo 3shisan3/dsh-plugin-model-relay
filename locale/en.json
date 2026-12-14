@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Model Relay",
+    "description": "Ordered model failover before the first output. Opt in for schedules, agents or context compaction."
+  }
+}

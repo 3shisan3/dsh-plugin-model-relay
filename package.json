@@ -1,0 +1,55 @@
+{
+  "name": "dsh-plugin-model-relay",
+  "version": "0.1.0",
+  "description": "Opt-in ordered failover for DeepSeek Harness scheduled, agent and compaction calls.",
+  "type": "module",
+  "main": "./index.js",
+  "license": "MIT",
+  "author": "3shisan3",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/3shisan3/dsh-plugin-model-relay.git"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "relay.js",
+    "settings.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test --test-isolation=none"
+  },
+  "engines": {
+    "dsh": ">=0.3.0-rc.1 <0.4.0",
+    "node": ">=22.16"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-llm": ">=0.3.0-rc.1 <0.4.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}
